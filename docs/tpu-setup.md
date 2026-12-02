@@ -23,7 +23,7 @@ Before implementing inference, verify all of the following against a current, re
 2. MoE expert routing and required attention operators are supported.
 3. The selected checkpoint format is supported. GGUF/IQ4 variants must not be assumed to work in JAX or PyTorch/XLA.
 4. Eight-chip model sharding works with the exact checkpoint.
-5. 128K context KV-cache allocation fits after weights, runtime buffers, and compiler memory.
+5. 256K context KV-cache allocation fits after weights, runtime buffers, and compiler memory.
 6. A short local generation test passes before exposing any API.
 
 Do not use a CUDA-only vLLM/SGLang command on TPU. TPU backend availability in an inference project does not automatically imply support for every model architecture or quantization.
