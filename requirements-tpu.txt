@@ -1,0 +1,4 @@
+huggingface_hub>=0.24
+transformers>=4.50
+safetensors
+psutil
