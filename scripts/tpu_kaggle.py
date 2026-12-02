@@ -111,10 +111,27 @@ def restore_dataset_cache(username: str, slug: str, destination: Path,
             with zipfile.ZipFile(candidates[0]) as zf:
                 zf.extractall(destination)
     if archive.exists():
+        staging = destination / "_restore_staging"
+        if staging.exists():
+            shutil.rmtree(staging)
+        staging.mkdir(parents=True, exist_ok=True)
         with tarfile.open(archive, "r:gz") as tf:
-            tf.extractall(destination, filter="data")
+            tf.extractall(staging, filter="data")
         archive.unlink(missing_ok=True)
-        log(f"Restored cache dataset {username}/{slug}.")
+        # Cache archives contain one top-level directory (huggingface or runtime).
+        children = list(staging.iterdir())
+        source = children[0] if len(children) == 1 and children[0].is_dir() else staging
+        destination.mkdir(parents=True, exist_ok=True)
+        for item in source.iterdir():
+            target = destination / item.name
+            if item.is_dir() and not item.is_symlink():
+                shutil.copytree(item, target, dirs_exist_ok=True, symlinks=True)
+            else:
+                if target.exists() or target.is_symlink():
+                    target.unlink()
+                shutil.copy2(item, target, follow_symlinks=False)
+        shutil.rmtree(staging, ignore_errors=True)
+        log(f"Restored cache dataset {username}/{slug} into {destination}.")
         return True
     log("Cache dataset downloaded but no expected tar archive was found.")
     return False
