@@ -8,8 +8,11 @@ This repository adapts the workflow of [Run-qwen3.6-35b-a3b-coding-kaggle](https
 
 **Notebook file:** [Qwen_TPU_Preflight.ipynb](https://github.com/rupenkashyap99-sys/Tpu-moddle-/blob/main/notebooks/Qwen_TPU_Preflight.ipynb)
 
-**Raw notebook URL (paste this into Kaggle's Import Notebook → Link option):**
-`https://raw.githubusercontent.com/rupenkashyap99-sys/Tpu-moddle-/main/notebooks/Qwen_TPU_Preflight.ipynb`
+**Raw notebook URL (copy it using the code block's Copy button, then paste into Kaggle's Import Notebook → Link option):**
+
+```text
+https://raw.githubusercontent.com/rupenkashyap99-sys/Tpu-moddle-/main/notebooks/Qwen_TPU_Preflight.ipynb
+```
 
 1. Tap **Open Kaggle** above and sign in.
 2. In the new notebook editor, open **File → Import Notebook**.
