@@ -2,9 +2,21 @@
 
 This repository adapts the workflow of [Run-qwen3.6-35b-a3b-coding-kaggle](https://github.com/rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle) for Kaggle TPU. The NVIDIA Strata/GGUF path is retained under legacy paths; the TPU notebook uses the vLLM TorchTPU backend.
 
-## Start here
+## Import and open in Kaggle
 
-Open [`notebooks/Qwen_TPU_Preflight.ipynb`](notebooks/Qwen_TPU_Preflight.ipynb) in Kaggle and select TPU v5e-8 if available.
+[![Open Kaggle Notebooks](https://img.shields.io/badge/Open%20Kaggle-Import%20Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/new?EditorType=0)
+
+**Notebook file:** [Qwen_TPU_Preflight.ipynb](https://github.com/rupenkashyap99-sys/Tpu-moddle-/blob/main/notebooks/Qwen_TPU_Preflight.ipynb)
+
+**Raw notebook URL (paste this into Kaggle's Import Notebook → Link option):**
+`https://raw.githubusercontent.com/rupenkashyap99-sys/Tpu-moddle-/main/notebooks/Qwen_TPU_Preflight.ipynb`
+
+1. Tap **Open Kaggle** above and sign in.
+2. In the new notebook editor, open **File → Import Notebook**.
+3. Choose the **Link** tab, paste the raw notebook URL above, and select **Import**.
+4. In **Session options**, select **TPU v5e-8** if available and enable Internet.
+5. Add the required Kaggle Secret `KAGGLE_API_TOKEN`; add `HF_TOKEN` only if the model repository requires it.
+6. Review the compatibility warning and notebook configuration before running cells.
 
 ## Workflow
 
@@ -15,10 +27,10 @@ The notebook includes:
 - vLLM TorchTPU installation
 - model launch with tensor parallelism across eight TPU devices
 - authenticated OpenAI-compatible API
-- Cloudflare Quick Tunnel
+- Cloudflare Quick Tunnel and public HTTPS endpoint
 - API security and generation checks
-- OpenCode provider snippet
-- optional six-hour health monitor
+- OpenCode/Buddy provider snippet and API-key display
+- Stop-services cell to shut down the server and tunnel when finished
 
 ## Important compatibility warning
 
