@@ -1,37 +1,44 @@
-# Qwen3.6 on Kaggle TPU — Preflight Project
+# Qwen3.6 on Kaggle TPU — vLLM TorchTPU Launcher
 
-This repository is the TPU-focused adaptation of [Run-qwen3.6-35b-a3b-coding-kaggle](https://github.com/rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle). The original NVIDIA/Strata launcher and supporting project files are retained for reference; the new TPU notebook is separate.
+This repository adapts the workflow of [Run-qwen3.6-35b-a3b-coding-kaggle](https://github.com/rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle) for Kaggle TPU. The NVIDIA Strata/GGUF path is retained under legacy paths; the TPU notebook uses the vLLM TorchTPU backend.
 
 ## Start here
 
-Open `notebooks/Qwen_TPU_Preflight.ipynb` in Kaggle and select **TPU v5e-8** in Notebook Settings.
+Open [`notebooks/Qwen_TPU_Preflight.ipynb`](notebooks/Qwen_TPU_Preflight.ipynb) in Kaggle and select TPU v5e-8 if available.
 
-The notebook:
-1. Checks Kaggle disk and system RAM.
-2. Detects JAX TPU devices and PyTorch/XLA availability.
-3. Checks whether eight TPU chips are visible.
-4. Reads Qwen3.6-35B-A3B model metadata without downloading weights.
-5. Stops safely unless both the inference backend and checkpoint format have been validated.
+## Workflow
 
-## Important compatibility status
+The notebook includes:
+- Kaggle Secrets and credentials
+- private model/runtime cache restore and save
+- TPU and Python preflight
+- vLLM TorchTPU installation
+- model launch with tensor parallelism across eight TPU devices
+- authenticated OpenAI-compatible API
+- Cloudflare Quick Tunnel
+- API security and generation checks
+- OpenCode provider snippet
+- optional six-hour health monitor
 
-This repository does **not** claim that the original Strata launcher, CUDA GGUF files, IQ4_NL, or the existing GPU helper script run on TPU. Hardware detection is not proof of model compatibility. A working TPU inference path still requires a backend that supports this exact Qwen3.6 architecture, its MoE operations, attention implementation, checkpoint format, and 256K context.
+## Important compatibility warning
 
-The TPU notebook intentionally does not download model weights or start a public tunnel. Do not enable those steps until the compatibility gates and local authenticated API test pass.
+The TPU backend is **vLLM TorchTPU**, not Strata or CUDA/GGUF. The official backend installation requires Python 3.12 on a Cloud TPU VM; TPU v5e is marked experimental. Its current validation table lists Qwen3.5-35B-A3B-FP8, but does **not** list Qwen3.6-35B-A3B as a validated checkpoint.
+
+For safety, `ALLOW_UNVALIDATED_MODEL = False` by default. The notebook stops before model download unless you explicitly enable an experimental attempt. This does not guarantee that the model will load. Kaggle's Python/runtime may also fail the Python 3.12/Cloud TPU VM requirement.
+
+The 256K value is a context target, not a proven usable context. The initial `MAX_MODEL_LEN` is 8192 and should only be raised after a successful run.
+
+See [docs/tpu-setup.md](docs/tpu-setup.md) for details and official backend references.
 
 ## Project layout
 
-- `notebooks/Qwen_TPU_Preflight.ipynb` — new Kaggle TPU preflight notebook.
-- `scripts/tpu_preflight.py` — reusable TPU diagnostics.
-- `docs/tpu-setup.md` — setup, limitations, and next steps.
-- `notebooks/legacy/Strata_Kaggle_Launcher.ipynb` and `scripts/legacy_strata_kaggle.py` — original GPU/Strata implementation retained unchanged for reference.
-- `docs/legacy-strata/` — original GPU setup documentation. Original assets, license notices, test suite, and CI workflow are also retained.
+- `notebooks/Qwen_TPU_Preflight.ipynb` — full TPU launcher workflow.
+- `scripts/tpu_kaggle.py` — TPU server, cache, Cloudflare and API helpers.
+- `scripts/tpu_preflight.py` — diagnostics.
+- `notebooks/legacy/` and `scripts/legacy_strata_kaggle.py` — original NVIDIA/Strata assets retained for reference.
 
-## Run locally
+## Syntax check
 
 ```bash
-python -m py_compile scripts/tpu_preflight.py
-python scripts/tpu_preflight.py
+python -m py_compile scripts/tpu_kaggle.py scripts/tpu_preflight.py
 ```
-
-The script can run on CPU-only systems and reports that TPU is unavailable; it does not install drivers or download model weights.
