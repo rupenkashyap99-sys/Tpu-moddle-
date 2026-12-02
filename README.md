@@ -24,8 +24,8 @@ The TPU notebook intentionally does not download model weights or start a public
 - `notebooks/Qwen_TPU_Preflight.ipynb` — new Kaggle TPU preflight notebook.
 - `scripts/tpu_preflight.py` — reusable TPU diagnostics.
 - `docs/tpu-setup.md` — setup, limitations, and next steps.
-- `notebooks/Strata_Kaggle_Launcher.ipynb` and `scripts/strata_kaggle.py` — original GPU/Strata implementation retained unchanged for reference.
-- `docs/legacy-strata/` — original GPU setup documentation.
+- `notebooks/legacy/Strata_Kaggle_Launcher.ipynb` and `scripts/legacy_strata_kaggle.py` — original GPU/Strata implementation retained unchanged for reference.
+- `docs/legacy-strata/` — original GPU setup documentation. Original assets, license notices, test suite, and CI workflow are also retained.
 
 ## Run locally
 
