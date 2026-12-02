@@ -15,7 +15,7 @@ The notebook:
 
 ## Important compatibility status
 
-This repository does **not** claim that the original Strata launcher, CUDA GGUF files, IQ4_NL, or the existing GPU helper script run on TPU. Hardware detection is not proof of model compatibility. A working TPU inference path still requires a backend that supports this exact Qwen3.6 architecture, its MoE operations, attention implementation, checkpoint format, and 128K context.
+This repository does **not** claim that the original Strata launcher, CUDA GGUF files, IQ4_NL, or the existing GPU helper script run on TPU. Hardware detection is not proof of model compatibility. A working TPU inference path still requires a backend that supports this exact Qwen3.6 architecture, its MoE operations, attention implementation, checkpoint format, and 256K context.
 
 The TPU notebook intentionally does not download model weights or start a public tunnel. Do not enable those steps until the compatibility gates and local authenticated API test pass.
 
